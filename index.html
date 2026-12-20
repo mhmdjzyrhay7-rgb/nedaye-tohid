@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c32">
+<title>ندای توحید</title>
+<style>
+:root{--green:#123c32;--green2:#1d5948;--gold:#d8b45b;--bg:#f5f7f5;--ink:#17231e;--muted:#6b7771;--line:#e1e8e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:22px 16px 18px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px;font-weight:bold}
+h1{font-size:25px;margin:0}.tagline{margin:0;color:#e4eee8;font-size:13px}
+.head-actions{display:flex;gap:8px}.btn{border:0;border-radius:10px;padding:9px 14px;background:var(--gold);color:#18251e;font-weight:bold}.btn.outline{background:transparent;color:inherit;border:1px solid currentColor}.btn.dark{background:var(--green);color:white}.btn.danger{background:#a83232;color:#fff}.btn.small{padding:5px 10px;font-size:13px}
+.wrap{max-width:1100px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:245px 1fr;gap:18px}
+aside,.panel,.article,.empty{background:#fff;border:1px solid var(--line);border-radius:15px}
+aside{padding:14px;height:max-content;position:sticky;top:12px}.aside-title{font-weight:bold;margin:0 0 8px;color:var(--green)}
+.cat{display:block;width:100%;text-align:right;background:none;border:0;padding:9px 11px;border-radius:9px;color:#33443b}.cat:hover,.cat.active{background:#eaf2ed;color:var(--green);font-weight:bold}
+main{min-width:0}.toolbar{display:flex;gap:9px;margin-bottom:15px}.toolbar input{flex:1;min-width:0}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #ccd8d0;border-radius:9px;background:#fff;color:var(--ink);outline-color:var(--green2)}
+textarea{min-height:110px;resize:vertical}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.section-head h2{margin:0;font-size:20px;color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.article{padding:15px}.article h3{margin:0 0 5px;color:var(--green);font-size:17px}.meta{font-size:12px;color:var(--muted);margin-bottom:8px}.excerpt{margin:0 0 10px;color:#46534c;font-size:14px;white-space:pre-wrap}
+.linkbtn{border:0;background:none;color:#176044;font-weight:bold;padding:0}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:5}.modal{display:none;position:fixed;z-index:6;inset:5% 50% auto auto;transform:translateX(50%);width:min(650px,94vw);max-height:90vh;overflow:auto;background:white;border-radius:16px;padding:18px;box-shadow:0 15px 50px #0004}
+.modal.show,.overlay.show{display:block}.modal h2{margin:0 0 12px;color:var(--green)}.field{margin:10px 0}.field label{display:block;font-size:13px;margin-bottom:4px;color:#46534c}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.admin-list{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}.admin-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mobile-cats{display:none}
+@media(max-width:700px){.wrap{display:block}.desktop-cats{display:none} .mobile-cats{display:block;margin-bottom:12px}.cards{grid-template-columns:1fr}.top{align-items:flex-start}h1{font-size:21px}.head-actions{flex-direction:column}.toolbar{flex-wrap:wrap}.toolbar input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">ن</div><div><h1>ندای توحید</h1><p class="tagline">در مسیر قرآن و سنت</p></div></div>
+  <div class="head-actions"><button class="btn outline" id="adminOpen">پنل مدیریت</button></div>
+ </div>
+</header>
+<div class="wrap">
+ <aside class="desktop-cats"><p class="aside-title">فهرست موضوعات</p><nav id="categories"></nav></aside>
+ <main>
+  <div class="mobile-cats"><select id="categorySelect" aria-label="انتخاب موضوع"></select></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="جست‌وجو در عنوان و متن مطالب..."><button class="btn dark" id="clearSearch">پاک‌کردن</button></div>
+  <div class="section-head"><h2 id="pageTitle">همه مطالب</h2><span id="count" class="meta"></span></div>
+  <section id="posts" class="cards"></section>
+ </main>
+</div>
+<footer>ندای توحید — نشر مطالب دینی با ارجاع به منابع معتبر</footer>
+
+<div class="overlay" id="overlay"></div>
+<section class="modal" id="articleModal">
+ <div class="section-head"><h2 id="articleTitle"></h2><button class="btn small" data-close>بستن</button></div>
+ <div class="meta" id="articleMeta"></div><div id="articleBody" style="white-space:pre-wrap"></div>
+ <p class="meta" id="articleSource"></p>
+</section>
+<section class="modal" id="adminModal">
+ <div class="section-head"><h2>پنل مدیریت</h2><button class="btn small" data-close>بستن</button></div>
+ <div id="loginBox">
+  <p>رمز ورود آزمایشی را وارد کنید.</p>
+  <div class="field"><input id="adminPassword" type="password" placeholder="رمز مدیریت"></div>
+  <button class="btn dark" id="loginBtn">ورود</button><p class="meta">رمز پیش‌فرض: 2468</p>
+ </div>
+ <div id="adminBox" hidden>
+  <div class="row"><button class="btn dark" id="newPost">افزودن مطلب</button><button class="btn" id="newCategory">افزودن موضوع</button></div>
+  <form id="postForm">
+   <input type="hidden" id="postId">
+   <div class="field"><label for="postTitle">عنوان مطلب</label><input id="postTitle" required></div>
+   <div class="field"><label for="postCategory">موضوع</label><select id="postCategory"></select></div>
+   <div class="field"><label for="postBody">متن مطلب</label><textarea id="postBody" required></textarea></div>
+   <div class="field"><label for="postSource">منبع (اختیاری)</label><input id="postSource" placeholder="نام کتاب، جلد، صفحه یا پیوند منبع"></div>
+   <div class="row"><button class="btn dark" type="submit">ذخیره مطلب</button><button class="btn outline" type="button" id="cancelEdit">پاک‌کردن فرم</button></div>
+  </form>
+  <div class="admin-list"><strong>مطالب ثبت‌شده</strong><div id="adminPosts"></div></div>
+  <div class="admin-list"><strong>پشتیبان‌گیری و بازیابی</strong><p class="meta">از مطالب و موضوعات این مرورگر فایل پشتیبان بگیر یا آن را بازیابی کن.</p>
+   <div class="row"><button class="btn" id="exportBtn">دانلود پشتیبان</button><label class="btn outline" style="text-align:center">بازیابی فایل<input type="file" id="importFile" accept="application/json" hidden></label></div>
+  </div>
+  <p class="meta">توجه: این پنل و رمز فقط آزمایشی است. اطلاعات در همین مرورگر ذخیره می‌شود و برای سایت عمومی امن نیست.</p>
+ </div>
+</section>
+<script>
+const DEFAULT_CATS=["همه مطالب","قرآن و سنت","عقیده","حدیث","فقه","تفسیر","سلف صالح","فتاوا","سیرت و زندگی‌نامه","عبادات","پاسخ به شبهات","اخلاق و آداب","اصول تفسیر","علوم حدیث"];
+const KEY_CATS="nt_cats",KEY_POSTS="nt_items";
+const $=id=>document.getElementById(id);
+function read(key,fallback){try{const x=JSON.parse(localStorage.getItem(key));return x??fallback}catch{return fallback}}
+let cats=read(KEY_CATS,DEFAULT_CATS.slice());
+if(!Array.isArray(cats)||!cats.includes("همه مطالب"))cats=DEFAULT_CATS.slice();
+DEFAULT_CATS.forEach(c=>{if(!cats.includes(c))cats.push(c)});
+let posts=read(KEY_POSTS,[]);
+if(!Array.isArray(posts))posts=[];
+let active="همه مطالب",logged=false;
+const save=()=>{localStorage.setItem(KEY_CATS,JSON.stringify(cats));localStorage.setItem(KEY_POSTS,JSON.stringify(posts))};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderCats(){
+ $("categories").innerHTML=cats.map(c=>`<button class="cat ${c===active?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+ $("categorySelect").innerHTML=cats.map(c=>`<option ${c===active?"selected":""}>${esc(c)}</option>`).join("");
+ $("postCategory").innerHTML=cats.filter(c=>c!=="همه مطالب").map(c=>`<option>${esc(c)}</option>`).join("");
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>choose(b.dataset.cat));
+ $("categorySelect").onchange=e=>choose(e.target.value);
+}
+function choose(c){active=c;renderCats();renderPosts()}
+function renderPosts(){
+ const q=$("search").value.trim().toLocaleLowerCase();
+ const found=posts.filter(p=>(active==="همه مطالب"||p.category===active)&&(!q||(p.title+" "+p.body+" "+(p.source||"")).toLocaleLowerCase().includes(q)));
+ $("pageTitle").textContent=active;$("count").textContent=found.length+" مطلب";
+ $("posts").innerHTML=found.length?found.slice().reverse().map(p=>`<article class="article"><h3>${esc(p.title)}</h3><div class="meta">${esc(p.category)}${p.date?" · "+esc(p.date):""}</div><p class="excerpt">${esc(p.body.slice(0,210))}${p.body.length>210?"…":""}</p><button class="linkbtn" data-open="${esc(p.id)}">ادامه مطلب ←</button></article>`).join(""):`<div class="empty" style="grid-column:1/-1">در این موضوع هنوز مطلبی ثبت نشده است.</div>`;
+ document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openArticle(b.dataset.open));
+}
+function openArticle(id){const p=posts.find(x=>String(x.id)===String(id));if(!p)return;$("articleTitle").textContent=p.title;$("articleMeta").textContent=p.category;$("articleBody").textContent=p.body;$("articleSource").textContent=p.source?"منبع: "+p.source:"";showModal("articleModal")}
+function showModal(id){$("overlay").classList.add("show");$(id).classList.add("show")}
+function closeModal(){$("overlay").classList.remove("show");document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"))}
+$("overlay").onclick=closeModal;document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);
+$("adminOpen").onclick=()=>{showModal("adminModal");$("loginBox").hidden=logged;$("adminBox").hidden=!logged;if(logged)renderAdmin()};
+$("loginBtn").onclick=()=>{if($("adminPassword").value==="2468"){logged=true;$("loginBox").hidden=true;$("adminBox").hidden=false;renderAdmin()}else alert("رمز واردشده درست نیست.")};
+function clearForm(){$("postForm").reset();$("postId").value=""}
+$("newPost").onclick=()=>{clearForm();$("postTitle").focus()};
+$("cancelEdit").onclick=clearForm;
+$("postForm").onsubmit=e=>{e.preventDefault();const id=$("postId").value;const obj={id:id||String(Date.now()),title:$("postTitle").value.trim(),category:$("postCategory").value,body:$("postBody").value.trim(),source:$("postSource").value.trim(),date:new Date().toLocaleDateString("fa-IR")};if(!obj.title||!obj.body)return;if(id){posts=posts.map(p=>String(p.id)===id?obj:p)}else posts.push(obj);save();clearForm();renderAdmin();renderPosts();alert("مطلب ذخیره شد.")};
+function renderAdmin(){$("adminPosts").innerHTML=posts.length?posts.slice().reverse().map(p=>`<div class="admin-item"><span>${esc(p.title)} <small class="meta">(${esc(p.category)})</small></span><span><button class="btn small" data-edit="${esc(p.id)}">ویرایش</button> <button class="btn danger small" data-delete="${esc(p.id)}">حذف</button></span></div>`).join(""):"هنوز مطلبی ثبت نشده است.";
+document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const p=posts.find(x=>String(x.id)===b.dataset.edit);$("postId").value=p.id;$("postTitle").value=p.title;$("postCategory").value=p.category;$("postBody").value=p.body;$("postSource").value=p.source||"";window.scrollTo(0,0)});
+document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("این مطلب حذف شود؟")){posts=posts.filter(p=>String(p.id)!==b.dataset.delete);save();renderAdmin();renderPosts()}})}
+$("newCategory").onclick=()=>{const name=prompt("نام موضوع جدید را وارد کنید:");if(!name)return;const n=name.trim();if(!n||cats.includes(n)){alert("نام موضوع خالی یا تکراری است.");return}cats.push(n);save();renderCats();renderAdmin();alert("موضوع اضافه شد.")};
+$("search").oninput=renderPosts;$("clearSearch").onclick=()=>{$("search").value="";renderPosts()};
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({categories:cats,posts},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nedaye-tohid-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.posts)||!Array.isArray(data.categories))throw Error();if(confirm("اطلاعات فعلی با فایل پشتیبان جایگزین شود؟")){cats=data.categories;posts=data.posts;save();renderCats();renderPosts();renderAdmin();alert("بازیابی انجام شد.")}}catch{alert("فایل پشتیبان معتبر نیست.")}e.target.value=""};
+save();renderCats();renderPosts();
+</script>
+</body>
+</html>
